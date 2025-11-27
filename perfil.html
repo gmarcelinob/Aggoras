@@ -1,0 +1,110 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Aggoras</title>
+    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html"><img src="img/logo.png" width="150px" height="150px" alt="Logo Agoras"></a></h1>
+        
+        <a href="index.html" id="auth-link" style="font-size: 30px; color: white;" title="Sair (Logout)">👋</a>
+        
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Feed</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="trocas.html">Trocas</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile-container">
+        
+        <div class="profile-header-area">
+            <img src="img/logo.png" alt="Foto de Perfil do AggorasUser" class="profile-large-pic">
+            
+            <div class="profile-info">
+                <h2>AggorasUser</h2>
+                <p><strong>3</strong> posts • <strong>1.2k</strong> seguidores • <strong>50</strong> seguindo</p>
+                <p class="profile-bio">
+                    Brechó apaixonado por moda circular e peças únicas! Vendendo e trocando peças vintage. ♻️
+                </p>
+                <div class="profile-actions">
+                    <button class="edit-profile-btn">Editar Perfil</button>
+                    <button class="add-post-btn">➕ Novo Post</button>
+                    <a href="#" onclick="logout()" class="logout-link">Sair</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-stats-tabs">
+            <div class="tab-item active">📸 POSTS (3)</div>
+            <div class="tab-item">💾 ITENS SALVOS</div>
+            <div class="tab-item">💬 CHAT</div>
+        </div>
+
+        <main class="profile-posts-grid">
+            <div class="grid-card">
+                <img src="img/gabriel.JPG" alt="Post CEO">
+                <div class="overlay">Gabriel Marcelino - CEO e Desenvolvedor Web ❤️</div>
+            </div>
+            <div class="grid-card">
+                <img src="img/otavio.JPG" alt="Post Gerente de Marketing">
+                <div class="overlay">Otavio Augusto - Gerente de Marketing ❤️</div>
+            </div>
+            <div class="grid-card">
+                <img src="img/sthefany.JPG" alt="Post Gerente de Operações">
+                <div class="overlay">Sthefany Passos - Gerente de Operações❤️</div>
+            </div>
+
+            <div class="grid-card">
+                <img src="img/richard.JPG" alt="Post Gerente de Relacionamento com vendedores">
+                <div class="overlay">Richard Lourenço - Gerente de Relacionamento com vendedores❤️</div>
+            </div>
+
+             <div class="grid-card">
+                <img src="img/albert.JPG" alt="Post Especialista em E-commerce">
+                <div class="overlay">Albert Queiroz - Especialista em E-commerce❤️</div>
+            </div>
+
+             <div class="grid-card">
+                <img src="img/guilherme.jpg" alt="Post Designer e Fotográfo">
+                <div class="overlay">Guilherme Alves - Designer e Fotográfo❤️</div>
+            </div>
+
+            </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Aggoras. Todos os direitos reservados.</p>
+        <p><a href="#">Política de Privacidade</a> | <a href="#">Termos de Serviço</a></p>
+    </footer>
+
+    <div class="chat-btn" onclick="toggleChatBox()">💬</div>
+
+    <div id="chatBox" class="chat-box">
+        <div class="chat-box-header">
+            Chat ao Vivo
+        </div>
+        <div class="chat-box-body">
+            <p><strong>Aggoras:</strong> Olá! Como podemos ajudar?</p>
+        </div>
+        <div class="chat-box-footer">
+            <input type="text" placeholder="Digite sua mensagem...">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggoras - Seu Feed de Brechó</title>
+    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <header>
+        <h1><a href="index.html"><img src="img/logo.png" width="90px" height="80px" alt="Logo Agoras"></a></h1>
+        
+        <div class="search-container">
+            <input type="text" id="user-search" placeholder="Pesquisar usuários...">
+            <button id="search-button">🔍</button>
+        </div>
+
+        <div class="header-actions">
+            <button id="dark-mode-toggle" aria-label="Alternar modo noturno" title="Alternar modo noturno">
+                🌙 </button>
+            <a href="login.html" class="auth-link" title="Entrar (Login)">👤</a>
+        </div>
+        </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Feed</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="trocas.html">Trocas</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-wrapper">
+        
+        <section class="stories-section">
+            <h3>Stories</h3>
+            <div class="stories-list">
+                <div class="story-item"><img src="img/richard.JPG" alt="Story 1"><span>João</span></div>
+                <div class="story-item"><img src="img/otavio.JPG" alt="Story 2"><span>Marcos</span></div>
+                <div class="story-item"><img src="img/albert.JPG" alt="Story 3"><span>Roberto</span></div>
+                <div class="story-item"><img src="img/gabriel.JPG" alt="Story 4"><span>Kauan</span></div>
+                <div class="story-item"><img src="img/sthefany.JPG" alt="Story 5"><span>Larissa</span></div>
+            </div>
+        </section>
+
+        <div class="feed-and-sidebar-container">
+            
+            <main class="products feed-content" id="feed-posts">
+                
+                <div class="post-card" data-post-id="1" data-usuario="AggorasUser" data-curtidas="123" data-comentarios="15">
+                    <a href="perfil.html?user=AggorasUser" class="post-header-link">
+                        <div class="post-header">
+                            <img src="img/albert.jpg" alt="Foto de Perfil do AggorasUser" class="profile-pic">
+                            <span class="username">AggorasUser</span>
+                        </div>
+                    </a>
+                    <img src="img/calça.webp" alt="Calça Jeans Postada" class="post-image">
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" data-liked="false" title="Curtir">🤍</button>
+                        <button class="action-btn comment-btn" onclick="toggleCommentSection('1')" title="Comentar">💬</button>
+                        <button class="action-btn share-btn" disabled title="Compartilhamento desabilitado">↗️</button>
+                    </div>
+                    <div class="post-stats">
+                        <p><span class="likes-count">123</span> curtidas</p>
+                        <p><strong>AggorasUser:</strong> Calça Jeans vintage, nova na loja! ✨</p>
+                        <p class="view-comments" onclick="toggleCommentSection('1')">Ver todos os 15 comentários</p>
+                    </div>
+
+                    <div class="comment-section" id="comment-section-post-1" style="display: none;">
+                        <div class="comments-list" id="comments-list-post-1">
+                             </div>
+                        <div class="comment-input-area">
+                            <input type="text" id="comment-input-post-1" placeholder="Adicione um comentário..." required>
+                            <button onclick="postComment('1')">Publicar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="post-card" data-post-id="2" data-usuario="ModaCircular" data-curtidas="42" data-comentarios="5">
+                    <a href="perfil.html?user=ModaCircular" class="post-header-link">
+                        <div class="post-header">
+                            <img src="img/richard.JPG" alt="Foto de Perfil do ModaCircular" class="profile-pic">
+                            <span class="username">ModaCircular</span>
+                        </div>
+                    </a>
+                    <img src="img/camiseta.webp" alt="Camiseta Postada" class="post-image">
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" data-liked="false" title="Curtir">🤍</button>
+                        <button class="action-btn comment-btn" onclick="toggleCommentSection('2')" title="Comentar">💬</button>
+                        <button class="action-btn share-btn" disabled title="Compartilhamento desabilitado">↗️</button>
+                    </div>
+                    <div class="post-stats">
+                        <p><span class="likes-count">42</span> curtidas</p>
+                        <p><strong>ModaCircular:</strong> Camiseta branca super básica e estilosa! #brechó</p>
+                        <p class="view-comments" onclick="toggleCommentSection('2')">Ver todos os 5 comentários</p>
+                    </div>
+
+                    <div class="comment-section" id="comment-section-post-2" style="display: none;">
+                        <div class="comments-list" id="comments-list-post-2">
+                             </div>
+                        <div class="comment-input-area">
+                            <input type="text" id="comment-input-post-2" placeholder="Adicione um comentário..." required>
+                            <button onclick="postComment('2')">Publicar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="post-card" data-post-id="3" data-usuario="LookDoDia" data-curtidas="88" data-comentarios="10">
+                    <a href="perfil.html?user=LookDoDia" class="post-header-link">
+                        <div class="post-header">
+                            <img src="img/guilherme.jpg" alt="Foto de Perfil do LookDoDia" class="profile-pic">
+                            <span class="username">LookDoDia</span>
+                        </div>
+                    </a>
+                    <img src="img/bermuda.webp" alt="Bermuda Postada" class="post-image">
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" data-liked="false" title="Curtir">🤍</button>
+                        <button class="action-btn comment-btn" onclick="toggleCommentSection('3')" title="Comentar">💬</button>
+                        <button class="action-btn share-btn" disabled title="Compartilhamento desabilitado">↗️</button>
+                    </div>
+                    <div class="post-stats">
+                        <p><span class="likes-count">88</span> curtidas</p>
+                        <p><strong>LookDoDia:</strong> Adorei essa bermuda! ☀️</p>
+                        <p class="view-comments" onclick="toggleCommentSection('3')">Ver todos os 10 comentários</p>
+                    </div>
+
+                    <div class="comment-section" id="comment-section-post-3" style="display: none;">
+                        <div class="comments-list" id="comments-list-post-3">
+                             </div>
+                        <div class="comment-input-area">
+                            <input type="text" id="comment-input-post-3" placeholder="Adicione um comentário..." required>
+                            <button onclick="postComment('3')">Publicar</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <aside class="online-users-sidebar">
+                
+                <h3>Sugestões para você</h3> 
+                <div class="online-user-list">
+                    
+                    <div class="online-item">
+                        <img src="img/gabriel.JPG" alt="Usuário 1" class="online-thumb">
+                        <div class="online-info">
+                            <strong>@Biel</strong>
+                            <button class="follow-button" data-user-id="BrechoChic">➕ Seguir</button>
+                        </div>
+                    </div>
+                    
+                    <div class="online-item">
+                        <img src="img/otavio.JPG" alt="Usuário 1" class="online-thumb">
+                        <div class="online-info">
+                            <strong>@Otavio</strong>
+                            <button class="follow-button" data-user-id="BrechoChic">➕ Seguir</button>
+                        </div>
+                    </div>
+
+                    <div class="online-item">
+                        <img src="img/albert.JPG" alt="Usuário 3" class="online-thumb">
+                        <div class="online-info">
+                            <strong>@Albert</strong>
+                            <button class="follow-button following" data-user-id="ModaVintage">Seguindo</button>
+                        </div>
+                    </div>
+                    
+                    <div class="online-item">
+                        <img src="img/sthefany.JPG" alt="Usuário 4" class="online-thumb">
+                        <div class="online-info">
+                            <strong>@Sthefany</strong>
+                            <button class="follow-button" data-user-id="AcheiMeuLook">➕ Seguir</button>
+                        </div>
+                    </div>
+                    
+                </div>
+                <p class="suggestions-info">Encontre novos perfis para seguir e negociar.</p>
+            </aside>
+
+        </div>
+    </div> 
+    
+    <footer>
+        <p>&copy; 2025 Aggoras. Todos os direitos reservados.</p>
+        <p><a href="#">Política de Privacidade</a> | <a href="#">Termos de Serviço</a></p>
+    </footer>
+
+    <div class="chat-btn" onclick="toggleChatBox()">💬</div>
+
+    <div id="chatBox" class="chat-box" style="display: none;">
+        <div class="chat-box-header">
+            Chat ao Vivo
+        </div>
+        <div class="chat-box-body">
+            <p><strong>Aggoras:</strong> Olá! Como podemos ajudar?</p>
+        </div>
+        <div class="chat-box-footer">
+            <input type="text" placeholder="Digite sua mensagem...">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html> 

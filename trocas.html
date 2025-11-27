@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aba de Trocas - Aggoras</title>
+    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="stylesheet" href="estilotrocas.css">
+</head>
+
+<body>
+
+    <header class="troca-header">
+        <a href="index.html">
+            <img src="img/logo.png" width="50px" height="50px" alt="Logo Agoras" class="logo">
+        </a>
+        <h1>Aba de Trocas</h1>
+
+        <!-- Ícone do carrinho -->
+        <button id="cart-btn" class="cart-icon" title="Carrinho">🛒
+            <span id="cart-count">0</span>
+        </button>
+
+        <!-- Modo noturno -->
+        <button id="dark-mode-toggle" aria-label="Alternar modo noturno" title="Alternar modo noturno">🌙</button>
+
+        <!-- Login -->
+        <a href="login.html" class="auth-link" title="Entrar (Login)">👤</a> 
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Feed</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="trocas.html" class="active">Trocas</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <div class="filters">
+        <select id="filtro-categoria">
+            <option value="">Todas as Categorias</option>
+            <option value="calças">Calças</option>
+            <option value="bermudas">Bermudas</option>
+            <option value="bags">Bags</option>
+            <option value="camisetas">Camisetas</option>
+            <option value="blusas">Blusas</option>
+            <option value="jaquetas">Jaquetas</option>
+        </select>
+    </div>
+
+    <div class="products">
+
+        <!-- 1 -->
+        <div class="card" data-categoria="jaquetas">
+            <img src="img/jaqueta_adidas.jpg" alt="Jaqueta Adidas"> 
+            <p>Jaqueta Adidas - Tamanho M</p>
+            <span class="price">R$ 89,90</span>
+
+            <button class="add-cart" data-name="Jaqueta Adidas" data-price="89.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 2 -->
+        <div class="card" data-categoria="jaquetas">
+            <img src="img/puffer1.jpg" alt="Jaqueta Puffer Feminina">
+            <p>Jaqueta Puffer Feminina - Tamanho M</p>
+            <span class="price">R$ 119,90</span>
+
+            <button class="add-cart" data-name="Jaqueta Puffer Feminina" data-price="119.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 3 -->
+        <div class="card" data-categoria="camisetas">
+            <img src="img/camiseta1.jpg" alt="Camiseta Corinthians">
+            <p>Camiseta Corinthians - Tamanho G</p>
+            <span class="price">R$ 59,90</span>
+
+            <button class="add-cart" data-name="Camiseta Corinthians" data-price="59.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 4 -->
+        <div class="card" data-categoria="camisetas">
+            <img src="img/camiseta3.jpg" alt="Camiseta Nike">
+            <p>Camiseta Nike Big Swoosh TM - Tamanho M</p>
+            <span class="price">R$ 79,90</span>
+
+            <button class="add-cart" data-name="Camiseta Nike Big Swoosh TM" data-price="79.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 5 -->
+        <div class="card" data-categoria="camisetas">
+            <img src="img/camiseta2.jpg" alt="Camiseta Hulk Feminina">
+            <p>Camiseta Feminina Incrível Hulk - Tamanho P</p>
+            <span class="price">R$ 49,90</span>
+
+            <button class="add-cart" data-name="Camiseta Hulk Feminina" data-price="49.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 6 -->
+        <div class="card" data-categoria="calças">
+            <img src="img/calça1.jpg" alt="Calça Jeans Masculina">
+            <p>Calça Jeans Masculina - Tamanho 43</p>
+            <span class="price">R$ 99,90</span>
+
+            <button class="add-cart" data-name="Calça Jeans Masculina" data-price="99.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 7 -->
+        <div class="card" data-categoria="calças">
+            <img src="img/calça2.jpg" alt="Calça Boca de Sino">
+            <p>Calça Boca de Sino - Tamanho 36</p>
+            <span class="price">R$ 89,90</span>
+
+            <button class="add-cart" data-name="Calça Boca de Sino" data-price="89.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 8 -->
+        <div class="card" data-categoria="bags">
+            <img src="img/bag1.jpg" alt="Shoulder Bag Puma">
+            <p>Shoulder Bag da Puma</p>
+            <span class="price">R$ 39,90</span>
+
+            <button class="add-cart" data-name="Shoulder Bag Puma" data-price="39.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 9 -->
+        <div class="card" data-categoria="bags">
+            <img src="img/bag2.jpg" alt="Shoulder Bag Nike">
+            <p>Shoulder Bag da Nike</p>
+            <span class="price">R$ 49,90</span>
+
+            <button class="add-cart" data-name="Shoulder Bag Nike" data-price="49.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 10 -->
+        <div class="card" data-categoria="bermudas">
+            <img src="img/bermuda1.jpg" alt="Bermuda Cyclone">
+            <p>Bermuda da Cyclone - Tamanho G</p>
+            <span class="price">R$ 59,90</span>
+
+            <button class="add-cart" data-name="Bermuda Cyclone" data-price="59.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 11 -->
+        <div class="card" data-categoria="bermudas">
+            <img src="img/bermuda2.jpg" alt="Bermuda Jeans Masculina">
+            <p>Bermuda Jeans Masculina - Tamanho 42</p>
+            <span class="price">R$ 59,90</span>
+
+            <button class="add-cart" data-name="Bermuda Jeans Masculina" data-price="59.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 12 -->
+        <div class="card" data-categoria="blusas">
+            <img src="img/blusa1.jpg" alt="Blusa Ecko">
+            <p>Blusa Ecko Canguru - Tamanho G</p>
+            <span class="price">R$ 89,90</span>
+
+            <button class="add-cart" data-name="Blusa Ecko Canguru" data-price="89.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+        <!-- 13 -->
+        <div class="card" data-categoria="blusas">
+            <img src="img/blusa2.jpg" alt="Blusa Nike Feminina">
+            <p>Blusa Nike Feminina - Tamanho P</p>
+            <span class="price">R$ 79,90</span>
+
+            <button class="add-cart" data-name="Blusa Nike Feminina" data-price="79.90">Adicionar ao Carrinho</button>
+            <button onclick="connectForExchange()">Interessado!</button>
+        </div>
+
+    </div>
+
+    <!-- Modal de imagem -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-modal" onclick="closeImageModal()">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <!-- MENU LATERAL DO CARRINHO -->
+    <aside id="cart-menu" class="cart-menu">
+        <h2>Carrinho</h2>
+        <ul id="cart-list"></ul>
+        <p class="total">Total: R$ <span id="cart-total">0.00</span></p>
+         <button id="finish-buy" class="finish-buy">Finalizar Compra</button>
+        <button id="close-cart">Fechar Carrinho</button>
+    </aside>
+
+    <footer>
+        <p>&copy; 2025 Agoras. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

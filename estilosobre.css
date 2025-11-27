@@ -1,0 +1,255 @@
+/* Reset básico - Adicionado para consistência */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ======================================================
+   VARIÁVEIS DE CORES E MODOS
+   ====================================================== */
+
+/* Cores Padrão (Light Mode) */
+:root {
+    --bg-primary: #f8f8f8; /* Cor de fundo principal da página */
+    --bg-secondary: #fff;  /* Cor de fundo para cards e seções internas */
+    --text-color: #333;
+    --text-color-light: #555;
+    --header-bg: #c70039;
+    --header-text: white;
+    --nav-bg: #111;
+    --nav-link: #fff;
+    --nav-link-hover: #FFD700;
+    --highlight-color: #c70039; /* Cor de destaque para títulos e links */
+    --card-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Cores Modo Noturno */
+.dark-mode {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-color-light: #b0b0b0;
+    --header-bg: #4a001a;
+    --header-text: #f0f0f0;
+    --nav-bg: #222;
+    --nav-link: #f0f0f0;
+    --nav-link-hover: #FFC0CB;
+    --highlight-color: #ff6f9f; /* Rosa para destaque no escuro */
+    --card-shadow: rgba(255, 255, 255, 0.1);
+}
+
+/* Body da página sobre */
+body {
+    flex: 1;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-primary); 
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s; /* Transição suave */
+}
+
+/* Header da página Sobre: MODIFICADO para alinhar itens à esquerda e direita */
+.sobre-header {
+    background-color: var(--header-bg); /* Usa variável */
+    color: var(--header-text); /* Usa variável */
+    padding: 20px 30px; /* Ajuste o padding para dar espaço nas laterais */
+    display: flex;
+    align-items: center;
+    /* Alinha o conteúdo à esquerda e cria espaço no meio */
+    justify-content: space-between; 
+    transition: background-color 0.5s, color 0.5s;
+}
+
+.sobre-header .logo {
+    width: 80px;
+    height: auto;
+}
+
+
+
+.sobre-header h1 {
+    /* Ocupa o máximo de espaço para "empurrar" os ícones para a direita */
+    margin: 0 auto; 
+    font-size: 24px;
+    /* ... outros estilos ... */
+}
+
+
+/* Estilos para o botão de modo noturno (necessário para o HTML) */
+#dark-mode-toggle {
+    /* Mantém os estilos do botão para ser visível */
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--header-text);
+    padding: 0 10px; /* Adicionado um pouco de padding para espaçamento */
+    transition: transform 0.3s, color 0.5s;
+}
+
+/* Estilos para o link de login (auth-link) */
+.auth-link {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 24px;
+    padding: 0 5px;
+    transition: color 0.5s;
+}
+/* Conteúdo principal */
+.sobre-conteudo {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: var(--text-color); 
+}
+
+.sobre-conteudo section {
+    margin-bottom: 40px;
+}
+
+.sobre-conteudo h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--highlight-color); 
+    transition: color 0.5s;
+}
+
+.sobre-conteudo p,
+.sobre-conteudo ul {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.sobre-conteudo ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sobre-conteudo ul li {
+    margin-bottom: 8px;
+}
+
+/* Rodapé */
+footer {
+    background: var(--header-bg); 
+    color: var(--header-text);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    margin-top: auto;
+    transition: background-color 0.5s;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--header-text);
+    text-decoration: none;
+}
+
+/* Menu */ 
+.main-nav {
+    display: flex;
+    justify-content: center;
+    background-color: var(--nav-bg); 
+    padding: 15px 0;
+    transition: background-color 0.5s;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: var(--nav-link); 
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 5px;
+}
+
+.main-nav ul li a:hover {
+    color: var(--nav-link-hover); 
+    border-bottom: 2px solid var(--nav-link-hover);
+}
+
+/* Seção Quem Somos */
+.quem-somos {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.quem-somos h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: var(--nav-bg);
+    transition: color 0.5s;
+}
+
+/* Corrigindo a cor do h2 de Quem Somos no dark mode */
+.dark-mode .quem-somos h2 {
+    color: var(--text-color); /* Melhor no dark mode */
+}
+
+.equipe {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.membro {
+    background-color: var(--bg-secondary); 
+    padding: 20px;
+    border-radius: 10px;
+    width: 220px;
+    box-shadow: 0 4px 10px var(--card-shadow); 
+    transition: transform 0.2s, background-color 0.5s, box-shadow 0.5s;
+}
+
+.membro:hover {
+    transform: translateY(-5px);
+}
+
+.membro img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.membro h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    color: var(--text-color); 
+}
+
+.membro p {
+    font-size: 14px;
+    color: var(--text-color-light); 
+}
+
+/* Estilos para o botão de modo noturno (necessário para o HTML) */
+#dark-mode-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--header-text);
+    margin-left: 10px;
+    padding: 0 10px;
+    transition: transform 0.3s, color 0.5s;
+}
+#dark-mode-toggle:hover {
+    transform: scale(1.1);
+}

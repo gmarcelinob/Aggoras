@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat de Troca - Aggoras</title>
+    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+            <img src="img/logo.png" width="130px" height="130px" alt="Aggoras Logo" style="vertical-align: middle;">
+        </a>
+        
+        <h1 style="margin: 0 auto; padding: 0; font-size: 1.5em; color: white;">
+            Chat de Troca - Aggoras
+        </h1>
+        
+        <div style="width: 40px; height: 40px;"></div>
+        
+    </header>
+
+    <div class="main-chat-layout">
+        
+        <div class="chat-sidebar">
+            <h3 style="padding: 15px; margin: 0; border-bottom: 1px solid #ddd; font-size: 1.1em; background-color: #e9e9e9;">Conversas</h3>
+            
+            <div class="chat-user-item active" data-chat-id="troca-jaqueta" onclick="loadChat('troca-jaqueta')">
+                <img src="https://i.pravatar.cc/150?img=1" class="user-avatar" alt="Foto Usuário 1">
+                <div class="user-info">
+                    <strong>Amadeu de Jesus</strong>
+                    <small>Jaqueta Adidas - 1m atrás</small>
+                </div>
+            </div>
+
+            <div class="chat-user-item" data-chat-id="troca-tenis" onclick="loadChat('troca-tenis')">
+                <img src="https://i.pravatar.cc/150?img=2" class="user-avatar" alt="Foto Usuário 2">
+                <div class="user-info">
+                    <strong>Gabriel Alves</strong>
+                    <small>Tênis Nike - 3h atrás</small>
+                </div>
+            </div>
+
+            <div class="chat-user-item" data-chat-id="troca-livro" onclick="loadChat('troca-livro')">
+                <img src="https://i.pravatar.cc/150?img=3" class="user-avatar" alt="Foto Usuário 3">
+                <div class="user-info">
+                    <strong>Rui Patrício</strong>
+                    <small>Boné da Nike - 1d atrás</small>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header" id="chatHeaderName">
+                Conversa com: **Usuário da Troca** (Jaqueta Adidas)
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message received">Olá! Vi seu interesse. A peça está em ótimo estado, poucas vezes usada. O que você oferece em troca?</div>
+                <div class="message sent">Tenho um tênis Nike Dunk, tamanho 40, novo! Podemos trocar? Tenho fotos para te mandar.</div>
+                <div class="message received">Interessante! Poderia me mandar as fotos? E Onde podemos nos encontrar ou fazer o envio?</div>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+                <button onclick="sendChatMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <p style="text-align: center; margin: 20px 0;"><a href="trocas.html">← Voltar para a Aba de Trocas</a></p>
+
+    <script src="script.js"></script> 
+</body>
+</html>

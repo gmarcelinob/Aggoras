@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Produtos - Aggoras</title>
+    <link rel="shortcut icon" href="img/logo.png">
+    <link rel="stylesheet" href="estilotrocas.css"> 
+</head>
+<body>
+
+    <header class="troca-header">
+        <a href="index.html"><img src="img/logo.png" width="50px" height="50px" alt="Logo Aggoras" class="logo"></a>
+        
+        <h1>Marcas Parceiras</h1>
+
+        <button id="dark-mode-toggle" aria-label="Alternar modo noturno" title="Alternar modo noturno">
+            🌙 </button>
+
+        <a href="login.html" class="auth-link" title="Entrar (Login)">👤</a>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Feed</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="trocas.html">Trocas</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <div class="filters">
+        <select id="filtro-categoria" class="filtro-select">
+            <option value="">Todas as Categorias</option>
+            <option value="nike">Nike</option>
+            <option value="adidas">Adidas</option>
+            <option value="puma">Puma</option>
+            <option value="varejo">Varejo Generalista</option>
+        </select>
+
+        <select id="filtro-preco" class="filtro-select">
+            <option value="">Preço (Simulado)</option>
+            <option value="0-100">Econômico</option>
+            <option value="101-250">Médio</option>
+            <option value="251-9999">Premium</option>
+        </select>
+
+        <select id="filtro-avaliacao" class="filtro-select">
+            <option value="">Qualidade (Simulada)</option>
+            <option value="3">⭐ Mínimo 3 Estrelas</option>
+            <option value="4">⭐⭐ Mínimo 4 Estrelas</option>
+            <option value="5">⭐⭐⭐ Mínimo 5 Estrelas</option>
+        </select>
+    </div>
+
+    <div class="products">
+        
+        <div class="card" data-categoria="nike" data-preco="350" data-avaliacao="5">
+            <img src="img/nike.png" alt="Loja da Nike">
+            <p>Loja da Nike</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            <a href="https://www.nike.com.br/" target="_blank"> <button>Ver Peças</button> </a>
+        </div>
+
+        <div class="card" data-categoria="adidas" data-preco="300" data-avaliacao="5">
+            <img src="img/adidas.jpg" alt="Loja da Adidas">
+            <p>Loja da Adidas</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            <a href="https://www.adidas.com.br/" target="_blank"><button> Ver Peças </button> </a>
+        </div>
+
+        <div class="card" data-categoria="puma" data-preco="280" data-avaliacao="4">
+            <img src="img/puma.jpg" alt="Loja da Puma">
+            <p>Loja da Puma</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#ccc;">★</span></div>
+            <a href="https://br.puma.com/" target="_blank"> <button> Ver Peças </button> </a>
+        </div>
+
+        <div class="card" data-categoria="varejo" data-preco="300" data-avaliacao="5">
+            <img src="img/zara.jpg" alt="Loja da Zara">
+            <p>Loja da Zara</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            <a href="https://www.zara.com/br/" target="_blank"> <button> Ver Peças </button> </a>
+        </div>
+
+        <div class="card" data-categoria="varejo" data-preco="220" data-avaliacao="4">
+            <img src="img/autentich.jpg" alt="Loja da Autentich Feet">
+            <p>Loja da Autentich Feet</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#ccc;">★</span></div>
+            <a href="https://www.authenticfeet.com.br/" target="_blank"> <button> Ver Peças </button> </a>
+        </div>
+
+        <div class="card" data-categoria="varejo" data-preco="90" data-avaliacao="3">
+            <img src="img/renner.jpg" alt="Loja da Renner">
+            <p>Loja da Renner</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#ccc;">★</span><span style="color:#ccc;">★</span></div>
+            <a href="https://www.lojasrenner.com.br/" target="_blank"> <button> Ver Peças </button> </a>
+        </div>
+
+        <div class="card" data-categoria="varejo" data-preco="110" data-avaliacao="3">
+            <img src="img/youcom.jpg" alt="Loja da Youcom">
+            <p>Loja da Youcom</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#ccc;">★</span><span style="color:#ccc;">★</span></div>
+            <a href="https://www.youcom.com.br/" target="_blank"> <button> Ver Peças </button> </a>
+        </div>
+
+        <div class="card" data-categoria="varejo" data-preco="75" data-avaliacao="3">
+            <img src="img/cea.jpg" alt="Loja da C&A">
+            <p>Loja da C&A</p>
+            <div class="star-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#ccc;">★</span><span style="color:#ccc;">★</span></div>
+            <a href="https://www.cea.com.br/" target="_blank"> <button> Ver Peças </button> </a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Aggoras. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

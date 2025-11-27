@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="pagamento.css">
+  <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+</head>
+<body>
+<h1><a href="index.html"><img src="img/logo.png" alt="Logo Agoras"></a></h1>
+  <h2>Selecione o método de pagamento</h2>
+
+  <div class="payment-methods">
+    <button class="payment-btn active" data-target="boleto">Boleto</button>
+    <button class="payment-btn" data-target="cartao">Cartão</button>
+    <button class="payment-btn" data-target="pix">PIX</button>
+  </div>
+
+  <!-- BOLETO -->
+  <div id="boleto" class="payment-section active">
+    <h3>Boleto Bancário</h3>
+    <p>Seu boleto será gerado após finalizar a compra.</p>
+  </div>
+
+  <!-- CARTÃO -->
+  <div id="cartao" class="payment-section">
+    <h3>Pagamento com Cartão</h3>
+    <label>Número do Cartão</label>
+    <input type="text" placeholder="0000 0000 0000 0000"><br><br>
+
+    <label>Validade</label>
+    <input type="text" placeholder="MM/AA"><br><br>
+
+    <label>CVV</label>
+    <input type="text" placeholder="123">
+  </div>
+
+  <!-- PIX -->
+  <div id="pix" class="payment-section">
+    <h3>Pagamento por PIX</h3>
+    <p>O QR Code será gerado após finalizar a compra.</p>
+  </div>
+
+  <button class="finalizar" id="btnFinalizar">Finalizar Compra</button>
+
+  <script src="pagamento.js"></script>
+
+</body>
+</html>

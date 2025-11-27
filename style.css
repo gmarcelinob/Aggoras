@@ -1,0 +1,1252 @@
+/* ======================================================
+    VARIÁVEIS CSS E CONFIGURAÇÃO DO MODO NOTURNO
+    ====================================================== */
+:root {
+    /* Cores Principais */
+    --primary-color: #c70039; /* Vermelho Aggoras */
+    --secondary-color: #111; /* Preto da Nav */
+    --highlight-color: #FFD700; /* Dourado/Amarelo */
+
+    /* Modo Claro (Padrão) */
+    --body-bg: #f8f8f8;
+    --text-color: #333;
+    --header-bg: var(--primary-color);
+    --header-text: white;
+    --nav-bg: var(--secondary-color);
+    --card-bg: white;
+    --input-bg: white;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Modo Noturno */
+body.dark-mode {
+    --body-bg: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #9b0030; /* Um tom mais escuro que o primário */
+    --header-text: #e0e0e0;
+    --nav-bg: #282828;
+    --card-bg: #1f1f1f;
+    --input-bg: #333333;
+    --border-color: #383838;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+
+    /* Cores de destaque invertidas */
+    --primary-color: #ff3366; /* Vermelho mais vibrante para contraste no escuro */
+}
+
+/* ======================================================
+    ESTILOS GLOBAIS E LAYOUT PRINCIPAL (ATUALIZADO)
+    ====================================================== */
+html, body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    flex: 1;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* Aplicação das variáveis */
+    background: var(--body-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+}
+
+/* ======================================================
+    HEADER E NAVEGAÇÃO (ATUALIZADO)
+    ====================================================== */
+header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+    text-transform: uppercase;
+    font-style: italic;
+    font-family: Algerian;
+    display: flex;
+    align-items: center;
+}
+
+header a {
+    color: var(--header-text);
+    text-decoration: none;
+}
+
+/* NOVO ESTILO PARA O LINK DE LOGIN/PERFIL */
+.auth-link {
+    font-size: 24px;
+    color: var(--header-text);
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.auth-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu {
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    background-color: var(--nav-bg);
+    padding: 10px 0;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 5px;
+}
+
+.main-nav ul li a:hover {
+    color: var(--highlight-color);
+    border-bottom: 2px solid var(--highlight-color);
+}
+
+/* ======================================================
+    NOVOS ESTILOS DE FUNCIONALIDADES (PESQUISA E DARK MODE TOGGLE)
+    ====================================================== */
+
+/* Barra de Pesquisa no Header (ou em um container próximo) */
+.search-container {
+    display: flex;
+    align-items: center;
+    max-width: 400px;
+    margin: 0 20px;
+    flex-grow: 1;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px 0 0 20px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    transition: border-color 0.3s;
+}
+
+.search-container input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.search-container button {
+    background-color: var(--primary-color);
+    color: white;
+    border: 1px solid var(--primary-color);
+    border-left: none;
+    padding: 8px 15px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px;
+}
+
+.search-container button:hover {
+    background-color: #9b0030;
+}
+
+/* Botão Modo Noturno */
+#dark-mode-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--header-text);
+    margin-left: 15px;
+    padding: 5px;
+    transition: transform 0.2s, color 0.3s;
+}
+
+#dark-mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* ======================================================
+   Botão Seguir (Estilo Moderno e Temático)
+   ====================================================== */
+.online-users-sidebar .follow-button {
+    /* Formato e Tamanho (Ajustado para o seu caso) */
+    min-width: 90px;
+    height: 30px; 
+    padding: 0 12px;
+    font-size: 0.85rem;
+    font-weight: bold; 
+    border-radius: 6px; 
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    line-height: 30px; /* Centraliza verticalmente */
+    
+    /* Estilo Principal (Ação: SEGUIR) - Usa a cor primária (Vermelho) */
+    background-color: var(--primary-color);
+    color: white; 
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+}
+
+/* Efeito ao passar o mouse em "Seguir" */
+.online-users-sidebar .follow-button:hover {
+    background-color: #9b0030; /* Um tom mais escuro do vermelho */
+    border-color: #9b0030;
+    transform: translateY(-1px); /* Leve elevação */
+}
+
+/* Estilo do botão quando o usuário JÁ está seguindo (GHOST BUTTON) */
+.online-users-sidebar .follow-button.following {
+    background-color: var(--card-bg); /* Fundo do card (transparente visualmente) */
+    color: var(--text-color); /* Texto escuro/claro dependendo do modo */
+    border: 1px solid var(--border-color); /* Contorno sutil */
+    box-shadow: none; 
+    transform: none; /* Remove a elevação do hover anterior */
+}
+
+/* Efeito ao passar o mouse em "Seguindo" */
+.online-users-sidebar .follow-button.following:hover {
+    background-color: var(--body-bg); /* Fundo levemente diferente para feedback */
+    border-color: var(--text-color); /* Borda fica mais escura/clara */
+}
+
+/* ======================================================
+    ESTILOS DE LOGIN (ATUALIZADO)
+    ====================================================== */
+
+
+/* Melhoria 1: Full-Screen Centering */
+.login-container {
+    /* Ocupa a altura total da janela, centralizando verticalmente */
+    height: 100vh; 
+    margin-top: -80px; /* Compensa o tamanho do header para um centro visual melhor */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    flex-direction: column;
+    text-align: center;
+    /* Melhoria 2: Fundo suave para contraste */
+    background-color: var(--body-bg); 
+    padding: 20px;
+}
+
+/* Melhoria 3: Estilo de Título mais leve */
+.login-container h2 {
+    font-weight: 300; /* Fonte mais leve */
+    color: var(--text-color);
+    margin-bottom: 25px;
+}
+
+/* Estilo para o logo centralizado no topo do container */
+.login-logo {
+    display: block;
+    margin: 0 auto 15px auto; /* Espaço ajustado */
+    width: 80px; 
+    height: 80px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(199, 0, 57, 0.2); 
+}
+
+.login-form {
+    padding: 40px;
+    border: 1px solid var(--border-color); /* Borda mais suave */
+    border-radius: 12px; /* Raio de borda um pouco maior */
+    background-color: var(--card-bg); /* Fundo branco puro para contraste */
+    width: 300px;
+    text-align: center;
+    /* Sombra mais elegante e profunda */
+    box-shadow: 0 8px 25px var(--shadow-color); 
+    transition: box-shadow 0.3s;
+}
+
+.login-form:hover {
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Sombra que se aprofunda no hover */
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px; /* Mais padding interno */
+    margin-bottom: 18px; /* Mais espaço entre os campos */
+    box-sizing: border-box;
+    font-size: 16px; /* Fonte um pouco maior */
+    border-radius: 8px; /* Borda do input mais arredondada */
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-form input:focus {
+    border-color: var(--primary-color); 
+    /* Efeito de foco sutil */
+    box-shadow: 0 0 0 3px rgba(199, 0, 57, 0.2);
+    outline: none;
+}
+
+.login-form a, .login-form button {
+    display: block;
+    width: 100%;
+    padding: 12px; /* Mais padding no botão */
+    background-color: var(--primary-color); 
+    color: white;
+    border: none;
+    border-radius: 8px; /* Borda do botão mais arredondada */
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.login-form a:hover, .login-form button:hover {
+    background-color: #9b0030;
+    transform: translateY(-2px); /* Efeito de elevação um pouco maior */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para o texto de "Ainda não tem conta?" */
+.login-container p {
+    margin-top: 25px; /* Mais espaço abaixo do formulário */
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.login-container p a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-container p a:hover {
+    text-decoration: underline;
+}
+
+/* Garante que o footer fique na parte inferior, fora do login-container */
+footer {
+    position: relative;
+    margin-top: 0; 
+}
+/* ======================================================
+    ESTILOS DO CHAT BOX FLUTUANTE
+    ====================================================== */
+.chat-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #9b0030;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 24px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    z-index: 100;
+}
+
+.chat-btn:hover {
+    background-color: #128c7e;
+}
+
+.chat-box {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    height: 400px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    display: none;
+    z-index: 101;
+    overflow: hidden;
+}
+
+.chat-box-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.chat-box-body {
+    padding: 10px;
+    overflow-y: auto;
+    height: 320px;
+}
+
+.chat-box-footer {
+    padding: 10px;
+    background: var(--body-bg);
+    display: flex;
+}
+
+.chat-box-footer input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+.chat-box-footer button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.chat-box-footer button:hover {
+    background-color: #9b0030;
+}
+
+/* ======================================================
+    ESTILOS DO CHAT (PÁGINA chat.html) - Com barra lateral
+    ====================================================== */
+
+/* Layout principal do chat com 2 colunas */
+.main-chat-layout {
+    display: flex;
+    flex-grow: 1;
+    max-width: 1200px;
+    margin: 20px auto;
+    width: 100%;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px var(--shadow-color);
+    background-color: var(--card-bg);
+    min-height: 500px; 
+}
+
+/* BARRA LATERAL (Lista de Conversas) */
+.chat-sidebar {
+    width: 300px; 
+    background-color: var(--body-bg);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+.chat-sidebar h3 {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+}
+.chat-user-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.chat-user-item:hover, .chat-user-item.active {
+    background-color: var(--border-color);
+}
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+.user-info strong { font-weight: bold; color: var(--text-color); }
+.user-info small { color: var(--text-color); font-size: 0.8em; }
+
+/* ÁREA DA CONVERSA */
+.chat-container {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background-color: var(--body-bg);
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: bold;
+    text-align: left;
+    color: var(--text-color);
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 10px 15px;
+    overflow-y: auto;
+    background-color: var(--card-bg); 
+}
+
+/* Balões de Mensagem */
+.message {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 10px; 
+    max-width: 75%;
+    clear: both; 
+}
+
+.message.received {
+    background-color: var(--body-bg);
+    float: left;
+}
+
+.message.sent {
+    background-color: #fce7eb; /* Tom de rosa/vermelho bem claro para o usuário logado */
+    border: 1px solid var(--primary-color);
+    float: right;
+}
+
+/* Input de Texto e Botão da Conversa */
+.chat-input {
+    border-top: 1px solid var(--border-color);
+    padding: 10px 15px;
+    display: flex;
+    background-color: var(--body-bg);
+}
+.chat-input input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    margin-right: 10px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+.chat-input button {
+    background-color: var(--primary-color); /* Botão com sua cor principal */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.chat-input button:hover {
+    background-color: #9b0030;
+}
+
+/* ======================================================
+    RODAPÉ
+    ====================================================== */
+footer {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* ======================================================
+    FILTROS E PRODUTOS (PÁGINA DE TROCAS)
+    ====================================================== */
+.filters {
+    display: flex;
+    justify-content: center;
+    background: var(--body-bg);
+    padding: 10px;
+    gap: 15px;
+}
+
+select {
+    padding: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+.container {
+    display: flex;
+    margin: 20px;
+    flex-grow: 1;
+}
+
+.sidebar {
+    width: 200px;
+    background: var(--card-bg);
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 8px 0;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+/* ESTILO ORIGINAL DE PRODUTOS/GRID (MANTIDO CASO VOCÊ USE EM OUTRAS PÁGINAS) */
+.products {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 0 15px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 2px solid var(--primary-color); /* Borda vermelha do seu card */
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.card p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* Estilo das estrelas */
+.star-rating {
+    display: inline-block;
+    font-size: 18px;
+    color: #ccc; 
+}
+
+.star-rating .star {
+    color: gold; 
+    margin-right: 2px;
+}
+
+/* ======================================================
+    NOVOS ESTILOS: FEED DE USUÁRIOS (INSTAGRAM-LIKE)
+    ====================================================== */
+
+/* Altera o layout de 'products' (no index.html) para um feed centralizado */
+#feed-posts {
+    display: flex;
+    flex-direction: column; /* Coloca os posts um abaixo do outro */
+    gap: 30px; /* Espaço entre os posts */
+    width: 100%; 
+    max-width: 600px; /* Limita a largura do feed para um visual de Instagram */
+    margin: 20px auto; /* Centraliza o feed */
+    padding: 0; /* Remove o padding horizontal extra */
+    grid-template-columns: 1fr; /* Desabilita o grid */
+}
+
+.post-card {
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    padding-bottom: 10px;
+}
+
+/* Novo: Torna o link do cabeçalho invisível mas funcional */
+.post-header-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Ocupa a largura total para ser clicável */
+}
+
+/* Estilo do cabeçalho do post (foto e nome de usuário) */
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    transition: background-color 0.2s;
+}
+.post-header:hover {
+    background-color: var(--body-bg); /* Leve destaque ao passar o mouse */
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid var(--primary-color); /* Sua cor principal para destaque de perfil */
+}
+
+.username {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* Estilo da imagem do post */
+.post-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 700px;
+    object-fit: cover;
+}
+
+/* Estilo das ações (curtir, comentar, compartilhar) */
+.post-actions {
+    padding: 5px 10px;
+    display: flex;
+    gap: 15px;
+    font-size: 24px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: inherit;
+    padding: 0;
+    transition: transform 0.1s;
+    color: var(--text-color);
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Para visualmente indicar que o botão de like é interativo */
+.like-btn {
+    transition: transform 0.2s, color 0.2s;
+}
+
+.like-btn[data-liked="true"] {
+    color: var(--primary-color); /* Coração vermelho/sua cor principal quando curtido */
+    animation: like-pulse 0.3s ease-in-out;
+}
+
+@keyframes like-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.share-btn {
+    /* Deixa o botão de compartilhar mais discreto ou cinza, pois ele está desabilitado */
+    color: #aaa;
+    cursor: default !important;
+}
+
+/* Estilo das estatísticas e legenda */
+.post-stats {
+    padding: 0 10px 8px 10px; /* Adicionado padding-bottom para respiro */
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.post-stats p {
+    margin: 5px 0;
+}
+
+.post-stats strong {
+    margin-right: 5px;
+}
+
+.view-comments {
+    color: #8e8e8e;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+/* ======================================================
+    NOVOS ESTILOS: PÁGINA DE PERFIL (perfil.html)
+    ====================================================== */
+
+.profile-container {
+    max-width: 935px; /* Largura padrão de perfis de rede social */
+    margin: 40px auto 0;
+    padding: 0 20px;
+    flex-grow: 1;
+}
+
+.profile-header-area {
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-large-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 100px;
+    border: 3px solid var(--primary-color);
+}
+
+.profile-info {
+    flex-grow: 1;
+}
+
+.profile-info h2 {
+    font-size: 28px;
+    font-weight: 300;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.profile-info p {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.profile-bio {
+    margin-top: 15px !important;
+    font-weight: bold;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.edit-profile-btn, .add-post-btn {
+    padding: 8px 15px;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-post-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+.add-post-btn:hover {
+    background-color: #9b0030;
+}
+
+/* Abas de Estatísticas */
+.profile-stats-tabs {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.tab-item {
+    padding: 15px 30px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.tab-item.active {
+    color: var(--primary-color);
+    border-top: 1px solid var(--primary-color); /* Sublinha a aba ativa */
+}
+
+/* Grid de Postagens */
+.profile-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas de posts */
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.grid-card {
+    position: relative;
+    width: 100%;
+    /* Truque para garantir que o card seja quadrado (aspect ratio 1:1) */
+    padding-bottom: 100%; 
+    overflow: hidden;
+}
+
+.grid-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.grid-card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.grid-card:hover .overlay {
+    opacity: 1; /* Mostra curtidas ao passar o mouse */
+}
+
+/* ======================================================
+    NOVO ESTILO: BOTÃO DE SAIR NO PERFIL
+    ====================================================== */
+.logout-link {
+    display: block;
+    padding: 8px 15px;
+    background: none;
+    color: var(--primary-color); /* Cor principal */
+    border: none;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 15px; /* Para separá-lo dos botões acima, se necessário */
+}
+
+.logout-link:hover {
+    color: #9b0030;
+    text-decoration: underline;
+}
+
+/* ======================================================
+    COMENTÁRIOS (Visual moderno e limpo, compatível com JS dinâmico)
+====================================================== */
+
+.comment-section {
+    padding: 12px 15px;
+    background-color: var(--body-bg);
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    margin-top: 10px;
+}
+
+/* Lista de comentários */
+.comments-list {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 5px;
+    margin-bottom: 12px;
+}
+
+.comment {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-color);
+    box-shadow: 0 1px 2px var(--shadow-color);
+}
+
+.comment strong {
+    color: var(--primary-color);
+    margin-right: 6px;
+}
+
+.delete-comment-btn {
+    color: var(--primary-color);
+    font-size: 16px;
+    text-decoration: none;
+    margin-left: 10px;
+    transition: color 0.3s;
+}
+
+.delete-comment-btn:hover {
+    color: #9b0030;
+}
+
+/* Campo de adicionar novo comentário */
+.comment-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Campo de texto */
+.comment-input-area input[type="text"] {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.comment-input-area input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 3px rgba(199, 0, 57, 0.4);
+}
+
+/* Botão de enviar */
+.comment-input-area button {
+    padding: 8px 18px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.comment-input-area button:hover {
+    background-color: #9b0030;
+    transform: scale(1.05);
+}
+
+/* ====================================================== */
+/* LAYOUT PRINCIPAL (FEED + STORIES + SIDEBAR)            */
+/* ====================================================== */
+
+/* Wrapper principal para centralizar e limitar a largura (aplica-se apenas ao feed) */
+.content-wrapper {
+    max-width: 900px; 
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+/* Container que divide o Feed (esquerda) e a Sidebar (direita) */
+.feed-and-sidebar-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start; /* Alinha o conteúdo ao topo */
+}
+
+/* Garante que o conteúdo do feed ocupe o espaço restante */
+.feed-content {
+    flex-grow: 1; 
+    min-width: 0; 
+}
+
+/* Garante que o post-card se ajuste ao novo container */
+.post-card {
+    max-width: 100%; 
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ====================================================== */
+/* SEÇÃO DE STORIES (EM CIMA)                             */
+/* ====================================================== */
+
+.stories-section {
+    margin-bottom: 20px;
+    background-color: var(--card-bg);
+    padding: 15px 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    overflow-x: auto; /* Habilita rolagem horizontal */
+    white-space: nowrap; /* Impede que os itens quebrem a linha */
+}
+
+.stories-section h3 {
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.stories-list {
+    display: flex;
+    gap: 20px;
+}
+
+.story-item {
+    display: inline-block; 
+    text-align: center;
+    cursor: pointer;
+    flex-shrink: 0; /* Impede que os itens encolham */
+    width: 70px;
+}
+
+.story-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color); /* Borda destacada */
+    padding: 2px;
+    object-fit: cover;
+}
+
+.story-item span {
+    display: block;
+    font-size: 0.75em;
+    margin-top: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-color);
+}
+
+
+/* ====================================================== */
+/* SIDEBAR (USUÁRIOS ONLINE / SUGERIDOS)                  */
+/* ====================================================== */
+
+.online-users-sidebar {
+    width: 250px;
+    flex-shrink: 0; /* Impede que a sidebar encolha */
+    position: sticky;
+    top: 20px; /* Fica fixo ao rolar a página */
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.online-users-sidebar h3 {
+    font-size: 1.1em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.online-user-list {
+    margin-bottom: 15px;
+}
+
+.online-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+.online-item:last-child {
+    border-bottom: none;
+}
+
+.online-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+.online-info {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #6c757d; /* Offline (cor padrão) */
+}
+
+.status-dot.online {
+    background-color: #28a745; /* Verde para Online */
+}
+
+.suggestions-info {
+    font-size: 0.8em;
+    color: #888;
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ====================================================== */
+/* MEDIA QUERIES (RESPONSIVIDADE)                         */
+/* ====================================================== */
+@media (max-width: 800px) {
+    
+    .feed-and-sidebar-container {
+        flex-direction: column; /* Coloca a sidebar abaixo do feed no mobile */
+        gap: 0;
+    }
+    
+    .online-users-sidebar {
+        width: 100%;
+        position: static; /* Desativa o sticky em telas menores */
+        margin-top: 20px;
+    }
+    
+    .content-wrapper {
+        max-width: 100%;
+        margin: 10px 0;
+        padding: 0;
+    }
+    
+    .stories-section {
+        border-radius: 0;
+        margin-bottom: 10px;
+    }
+
+    .search-container {
+        margin: 0;
+        max-width: none;
+        flex-grow: 1;
+        order: 3; /* Move a pesquisa para o final do header em telas pequenas */
+    }
+    header {
+        flex-wrap: wrap; /* Permite que os itens quebrem a linha */
+        gap: 10px;
+    }
+}
+@media (max-width: 600px) {
+     /* Esconde a barra lateral de usuários online em telas muito pequenas */
+    .online-users-sidebar {
+        display: none;
+    }
+}

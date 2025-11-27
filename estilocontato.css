@@ -1,0 +1,218 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ======================================================
+   VARIÁVEIS DE CORES E MODOS
+   ====================================================== */
+
+/* Cores Padrão (Light Mode) */
+:root {
+    --bg-primary: #f7f7f7;
+    --bg-secondary: #fff;
+    --text-color: #333;
+    --header-bg: #c70039;
+    --header-text: white;
+    --nav-bg: #111;
+    --nav-link: #fff;
+    --nav-link-hover: #FFD700;
+    --button-primary: #c70039;
+    --button-hover: #9b0030;
+    --footer-bg: #c70039;
+    --footer-text: black; /* Mantido preto no rodapé claro */
+    --input-border: #ccc;
+    --shadow-color: rgba(0,0,0,0.1);
+}
+
+/* Cores Modo Noturno */
+.dark-mode {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-color: #e0e0e0;
+    --header-bg: #4a001a;
+    --header-text: #f0f0f0;
+    --nav-bg: #222;
+    --nav-link: #f0f0f0;
+    --nav-link-hover: #FFC0CB;
+    --button-primary: #8a0031;
+    --button-hover: #5c0021;
+    --footer-bg: #4a001a;
+    --footer-text: #e0e0e0; /* Alterado para branco no rodapé escuro */
+    --input-border: #444;
+    --shadow-color: rgba(255,255,255,0.1);
+}
+
+/* Corpo da página */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s; /* Transição suave */
+}
+
+/* Cabeçalho */
+header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+    text-transform: uppercase;
+    font-style: italic;
+    font-family: Algerian;
+}
+
+/* Navegação Principal */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    background-color: var(--nav-bg);
+    padding: 15px 0;
+    transition: background-color 0.5s;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: var(--nav-link);
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 5px;
+}
+
+.main-nav ul li a:hover {
+    color: var(--nav-link-hover);
+    border-bottom: 2px solid var(--nav-link-hover);
+}
+
+/* Estilo da aba de contato */
+.contato-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: var(--bg-secondary);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--shadow-color);
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+.contato-container h2 {
+    text-align: center;
+    color: var(--button-primary); /* Mantido com a cor principal para destaque */
+    margin-bottom: 20px;
+    transition: color 0.5s;
+}
+
+#form-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#form-contato label {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+#form-contato input,
+#form-contato textarea {
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--bg-primary); /* Para diferenciar do fundo secundário */
+    color: var(--text-color);
+    transition: border-color 0.5s, background-color 0.5s, color 0.5s;
+}
+
+#form-contato button {
+    background-color: var(--button-primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+#form-contato button:hover {
+    background-color: var(--button-hover);
+}
+
+/* Filtros (Estilos aplicados caso existam na página, mantidos para consistência) */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.filters select,
+.filters button {
+    padding: 10px 15px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: var(--bg-secondary);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s;
+}
+
+.filters button {
+    background-color: var(--nav-bg); /* Usando nav-bg como cor padrão do botão */
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.filters button:hover {
+    background-color: var(--button-primary); /* Cor de destaque no hover */
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    margin-top: 30px;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+/* Estilos para o botão de modo noturno (necessário para o HTML) */
+#dark-mode-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--header-text);
+    margin-left: 10px;
+    padding: 0 10px;
+    transition: transform 0.3s, color 0.5s;
+}
+#dark-mode-toggle:hover {
+    transform: scale(1.1);
+}

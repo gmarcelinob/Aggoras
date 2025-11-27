@@ -1,0 +1,130 @@
+/* Fonte e reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+}
+
+/* Fundo geral */
+body {
+    background: #f0f2f5;
+    padding: 40px;
+    color: #333;
+}
+
+/* Título principal */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #c70039;
+}
+
+/* Área dos botões de pagamento */
+.payment-methods {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.payment-btn {
+    padding: 12px 18px;
+    border: none;
+    background: #ddd;
+    color: #333;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+/* Botão ativo */
+.payment-btn.active {
+    background: #c70039;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Hover */
+.payment-btn:hover {
+    background: #b30034;
+    color: white;
+}
+
+/* Área de cada método */
+.payment-section {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin: 0 auto 25px auto;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+}
+
+.payment-section.active {
+    display: block;
+}
+
+/* Títulos das seções */
+.payment-section h3 {
+    color: #c70039;
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+.payment-section label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.payment-section input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+.payment-section input:focus {
+    border-color: #c70039;
+    outline: none;
+    box-shadow: 0 0 5px rgba(199,0,57,0.3);
+}
+
+/* Botão Finalizar */
+.finalizar {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto 0 auto;
+    padding: 14px;
+    background: #2ecc71;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.finalizar:hover {
+    background: #27ae60;
+    transform: scale(1.02);
+}
+
+img{
+   display: flex;
+    position: relative;
+    left: 47%;
+    height: 90px;
+}

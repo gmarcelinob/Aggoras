@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato | Agoras</title>
+
+  <link rel="shortcut icon" href="img/logo.png" />
+
+  <link rel="stylesheet" href="estilocontato.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1><a href="index.html"><img src="img/logo.png" width="150px" height="150px" alt="Logo Agoras"></a></h1>
+
+    <button id="dark-mode-toggle" aria-label="Alternar modo noturno" title="Alternar modo noturno"
+      style="font-size: 30px; background: none; border: none; cursor: pointer; color: white; margin-left: auto;">
+      🌙
+    </button>
+    <a href="login.html" id="auth-link" style="font-size: 30px; color: white;" title="Entrar (Login)">👤</a>
+
+  </header>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Feed</a></li>
+      <li><a href="produtos.html">Produtos</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="trocas.html">Trocas</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <main class="contato-container">
+    <h2>Fale com a gente 💌</h2>
+    <form id="form-contato">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+      <button type="submit">Enviar</button>
+      <p id="resposta-contato" style="display: none; color: green; margin-top: 10px;">Mensagem enviada com sucesso!
+      </p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Agoras. Todos os direitos reservados.</p>
+    <p><a href="#">Política de Privacidade</a> | <a href="#">Termos de Serviço</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
